@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grammare Free - Options</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #333;
+      background: #f8fafc;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: #718096;
+    }
+
+    .section {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 500;
+      color: #4a5568;
+      margin-bottom: 6px;
+    }
+
+    .form-help {
+      font-size: 12px;
+      color: #718096;
+      margin-top: 4px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #4299e1;
+      box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 14px;
+      background: white;
+      cursor: pointer;
+    }
+
+    .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-checkbox input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: white;
+      color: #4a5568;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: #f7fafc;
+      border-color: #cbd5e0;
+    }
+
+    .btn.primary {
+      background: #4299e1;
+      color: white;
+      border-color: #4299e1;
+    }
+
+    .btn.primary:hover {
+      background: #3182ce;
+      border-color: #3182ce;
+    }
+
+    .btn.danger {
+      background: #f56565;
+      color: white;
+      border-color: #f56565;
+    }
+
+    .btn.danger:hover {
+      background: #e53e3e;
+      border-color: #e53e3e;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-indicator.healthy {
+      background: #c6f6d5;
+      color: #22543d;
+    }
+
+    .status-indicator.degraded {
+      background: #fef5e7;
+      color: #744210;
+    }
+
+    .status-indicator.offline {
+      background: #fed7d7;
+      color: #742a2a;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .status-dot.healthy {
+      background: #48bb78;
+    }
+
+    .status-dot.degraded {
+      background: #ed8936;
+    }
+
+    .status-dot.offline {
+      background: #f56565;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .alert.info {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      border: 1px solid #bee3f8;
+    }
+
+    .alert.warning {
+      background: #fef5e7;
+      color: #744210;
+      border: 1px solid #fbd38d;
+    }
+
+    .alert.error {
+      background: #fed7d7;
+      color: #742a2a;
+      border: 1px solid #feb2b2;
+    }
+
+    .alert.success {
+      background: #c6f6d5;
+      color: #22543d;
+      border: 1px solid #9ae6b4;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      color: #718096;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #e2e8f0;
+      border-top: 2px solid #4299e1;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 12px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .domain-list {
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px;
+    }
+
+    .domain-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .domain-item:hover {
+      background: #f7fafc;
+    }
+
+    .domain-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .domain-remove {
+      background: none;
+      border: none;
+      color: #f56565;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 2px;
+    }
+
+    .domain-remove:hover {
+      background: #fed7d7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Grammare Free Options</h1>
+      <p>Configure your grammar checking settings and LanguageTool server connection.</p>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      Loading settings...
+    </div>
+
+    <div id="content" class="hidden">
+      <!-- LanguageTool Server -->
+      <div class="section">
+        <h2>LanguageTool Server</h2>
+        
+        <div class="form-group">
+          <label class="form-label" for="lt-url">Server URL</label>
+          <input type="url" id="lt-url" class="form-input" placeholder="http://localhost:8010">
+          <div class="form-help">URL of your LanguageTool server. Default is localhost:8010.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lt-language">Language</label>
+          <select id="lt-language" class="form-select">
+            <option value="en-GB">English (UK)</option>
+            <option value="en-US">English (US)</option>
+            <option value="auto">Auto-detect</option>
+          </select>
+          <div class="form-help">Language for grammar checking. Auto-detect uses your browser's language.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="auth-header-name">Auth Header Name (Optional)</label>
+          <input type="text" id="auth-header-name" class="form-input" placeholder="X-API-Key">
+          <div class="form-help">Custom header name for authentication.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="auth-header-value">Auth Header Value (Optional)</label>
+          <input type="password" id="auth-header-value" class="form-input" placeholder="Your API key">
+          <div class="form-help">Value for the authentication header. This will be masked for security.</div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-checkbox">
+            <input type="checkbox" id="respect-proxy">
+            <label for="respect-proxy">Respect corporate proxy/PAC</label>
+          </div>
+          <div class="form-help">Use browser's default networking settings for proxy configuration.</div>
+        </div>
+
+        <div class="btn-group">
+          <button id="test-connection" class="btn">Test Connection</button>
+          <button id="save-settings" class="btn primary">Save Settings</button>
+        </div>
+      </div>
+
+      <!-- Site Controls -->
+      <div class="section">
+        <h2>Site Controls</h2>
+        
+        <div class="form-group">
+          <label class="form-label" for="allowlist">Allowlist (Optional)</label>
+          <textarea id="allowlist" class="form-textarea" placeholder="*.company.com&#10;*.internal.tld"></textarea>
+          <div class="form-help">One domain per line. Use * for wildcards. If empty, all sites are allowed.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="blocklist">Blocklist (Optional)</label>
+          <textarea id="blocklist" class="form-textarea" placeholder="mail.company.com&#10;*.sensitive.tld"></textarea>
+          <div class="form-help">One domain per line. Use * for wildcards. These domains will be blocked even if in allowlist.</div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-checkbox">
+            <input type="checkbox" id="work-mode">
+            <label for="work-mode">Enterprise work mode</label>
+          </div>
+          <div class="form-help">Enable enterprise features and default allowlist for corporate domains.</div>
+        </div>
+      </div>
+
+      <!-- Import/Export -->
+      <div class="section">
+        <h2>Import/Export Settings</h2>
+        
+        <div class="form-group">
+          <label class="form-label" for="export-settings">Export Settings</label>
+          <div class="btn-group">
+            <button id="export-settings" class="btn">Export to File</button>
+            <button id="copy-settings" class="btn">Copy to Clipboard</button>
+          </div>
+          <div class="form-help">Export your current settings for backup or sharing.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="import-settings">Import Settings</label>
+          <input type="file" id="import-settings" accept=".json" class="form-input">
+          <div class="form-help">Import settings from a previously exported JSON file.</div>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="section">
+        <h2>Status</h2>
+        
+        <div class="form-group">
+          <label class="form-label">Connection Status</label>
+          <div id="connection-status" class="status-indicator offline">
+            <div class="status-dot offline"></div>
+            <span>Offline</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Last Check</label>
+          <div id="last-check">Never</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="alerts"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
